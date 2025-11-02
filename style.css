@@ -1,0 +1,132 @@
+ body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      color: #333;
+      margin: 0;
+      padding: 40px;
+      overflow-x: hidden;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 40px;
+    }
+    .section {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 5px 5px 15px #d1d9e6, -5px -5px 15px #fff;
+      padding: 25px;
+      margin-bottom: 40px;
+      transition: transform 0.3s ease;
+    }
+    .section:hover {
+      transform: translateY(-5px);
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    img {
+      max-width: 200px;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+    .box {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #42a5f5, #478ed1);
+      border-radius: 15px;
+      margin: 10px 0;
+      position: relative;
+    }
+    input {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 200px;
+      margin-bottom: 10px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      padding: 5px 0;
+    }
+    /* Task 11: Bouncing Ball */
+    #ballContainer {
+      width: 100%;
+      height: 300px;
+      position: relative;
+      background: #e9f5ff;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    #ball {
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle at 30% 30%, #ff6b6b, #c0392b);
+      border-radius: 50%;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    
+
+
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 150px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      opacity: 0;
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    #popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    #popup img {
+      width: 80%;
+      max-width: 600px;
+      border-radius: 10px;
+    }

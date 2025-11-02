@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Getting Started with jQuery</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+<h1>✨ Getting Started with jQuery</h1>
+
+
+<div class="section" id="task1">
+  <h2>Task 1: Selectors & CSS</h2>
+  <p id="text-id">This is text selected by ID.</p>
+  <p class="text-class">This is text selected by class.</p>
+  <p>Tag-based selector example.</p>
+  <button id="changeText">Change Text & Style</button>
+</div>
+
+<div class="section" id="task2">
+  <h2>Task 2: Visibility Methods</h2>
+  <p id="para">This paragraph will be hidden or shown.</p>
+  <button id="hideBtn">Hide</button>
+  <button id="showBtn">Show</button>
+  <button id="toggleBtn">Toggle</button>
+</div>
+
+<div class="section" id="task3">
+  <h2>Task 3: Fade Methods</h2>
+  <img id="fadeImg" src="bbb.jpg" alt="Example Image">
+  <br>
+  <button id="fadeIn">Fade In</button>
+  <button id="fadeOut">Fade Out</button>
+  <button id="fadeToggle">Fade Toggle</button>
+</div>
+
+<div class="section" id="task4">
+  <h2>Task 4: Slide Methods</h2>
+  <button id="togglePanel">Toggle Panel</button>
+  <div id="panel" style="display:none; padding:10px; background:#e9f5ff; margin-top:10px; border-radius:8px;">
+    <p>This is a collapsible panel.</p>
+  </div>
+</div>
+
+<div class="section" id="task5">
+  <h2>Task 5: Add & Remove Elements</h2>
+  <ul id="itemList">
+    <li>Item 1</li>
+  </ul>
+  <button id="addItem">Add Item</button>
+  <button id="removeItem">Remove Item</button>
+</div>
+
+<div class="section" id="task6">
+  <h2>Task 6: Modifying Attributes</h2>
+  <img id="attrImg" src="coffee.jpg" alt="Changeable Image">
+  <br>
+  <button id="changeImg">Change Image</button>
+  <br><br>
+  <a id="attrLink" href="https://www.google.com" target="_blank">Go to Google</a>
+  <br>
+  <button id="changeLink">Change Link</button>
+</div>
+
+<div class="section" id="task7">
+  <h2>Task 7: Form Interaction</h2>
+  <input type="text" id="name" placeholder="Enter name">
+  <input type="email" id="email" placeholder="Enter email">
+  <p>Live Preview:</p>
+  <p id="liveName"></p>
+  <p id="liveEmail"></p>
+</div>
+
+<div class="section" id="task8">
+  <h2>Task 8: Basic Animation</h2>
+  <div class="box" id="animBox"></div>
+  <button id="animateBox">Animate Box</button>
+</div>
+
+<div class="section" id="task9">
+  <h2>Task 9: Sequential Animations</h2>
+  <div class="box" id="seqBox"></div>
+  <button id="seqAnim">Start Sequence</button>
+</div>
+
+<div class="section" id="task10">
+  <h2>Task 10: Combined Animation</h2>
+  <div class="box" id="comboBox"></div>
+  <button id="comboAnim">Animate Combo</button>
+</div>
+
+<!-- Task 11 -->
+  <h2>📸 Simple jQuery Image Gallery</h2>
+  <div class="gallery">
+    <img src="1yeh.jpeg" alt="Image 1">
+    <img src="Мужчина догадывается догадливый мужчина.jpeg" alt="Image 2">
+    <img src="3yeh.jpeg" alt="Image 3">
+    <img src="What happens to James Doakes in the Dexter series and book_.jpeg"Image 4">
+  </div>
+
+  <div id="popup">
+    <img src="" alt="Large Image">
+  </div>
+
+<script>
+$(document).ready(function() {
+  console.log("jQuery is ready!");
+
+  // Task 1
+  $("#changeText").click(function() {
+    $("#text-id").text("Changed by ID!");
+    $(".text-class").html("<b>Changed by Class!</b>");
+    $("p").css("color", "#007bff");
+  });
+
+  // Task 2
+  $("#hideBtn").click(() => $("#para").hide());
+  $("#showBtn").click(() => $("#para").show());
+  $("#toggleBtn").click(() => $("#para").toggle());
+
+  // Task 3
+  $("#fadeIn").click(() => $("#fadeImg").fadeIn());
+  $("#fadeOut").click(() => $("#fadeImg").fadeOut());
+  $("#fadeToggle").click(() => $("#fadeImg").fadeToggle());
+
+  // Task 4
+  $("#togglePanel").click(() => $("#panel").slideToggle());
+
+  // Task 5
+  $("#addItem").click(() => $("#itemList").append("<li>New Item</li>"));
+  $("#removeItem").click(() => $("#itemList li:last").remove());
+
+  // Task 6
+  $("#changeImg").click(() => $("#attrImg").attr("src", "11111.jpg"));
+  $("#changeLink").click(() => $("#attrLink").attr("href", "https://www.wikipedia.org").text("Go to Wikipedia"));
+
+  // Task 7
+  $("#name").on("input", function() {
+    $("#liveName").text("Name: " + $(this).val());
+  });
+  $("#email").on("input", function() {
+    $("#liveEmail").text("Email: " + $(this).val());
+  });
+
+  // Task 8
+  $("#animateBox").click(function() {
+    $("#animBox").animate({ width: "200px", height: "200px", left: "100px" }, 800);
+  });
+
+  // Task 9
+  $("#seqAnim").click(function() {
+    $("#seqBox")
+      .animate({ left: "200px" }, 600)
+      .animate({ top: "100px" }, 600)
+      .animate({ width: "50px", height: "50px" }, 600)
+      .animate({ left: "0px", top: "0px", width: "100px", height: "100px" }, 600);
+  });
+
+  // Task 10
+  $("#comboAnim").click(function() {
+    $("#comboBox").animate({ 
+      opacity: 0.5, 
+      width: "150px", 
+      height: "150px", 
+      left: "150px" 
+    }, 1000);
+  });
+
+  // Task 11 — Mini Project: Bouncing Ball
+  let ball = $("#ball");
+  let container = $("#ballContainer");
+  let dx = 3; // скорость по X
+  let dy = 3; // скорость по Y
+  let interval;
+
+  $("#startBall").click(function() {
+    if (interval) return; // не запускать второй раз
+    interval = setInterval(function() {
+      let pos = ball.position();
+      let newX = pos.left + dx;
+      let newY = pos.top + dy;
+      let maxX = container.width() - ball.width();
+      let maxY = container.height() - ball.height();
+
+      if (newX <= 0 || newX >= maxX) dx = -dx;
+      if (newY <= 0 || newY >= maxY) dy = -dy;
+
+      ball.css({ left: newX + "px", top: newY + "px" });
+    }, 10);
+  });
+
+  $("#stopBall").click(function() {
+    clearInterval(interval);
+    interval = null;
+  });
+});
+
+
+
+
+
+
+
+    $(document).ready(function(){
+      // Эффект плавного появления
+      $(".gallery img").each(function(i) {
+        $(this).delay(i * 200).fadeTo(500, 1);
+      });
+
+      // Клик по изображению — открыть большое
+      $(".gallery img").click(function(){
+        var src = $(this).attr("src");
+        $("#popup img").attr("src", src);
+        $("#popup").fadeIn();
+      });
+
+      // Клик по фону — закрыть
+      $("#popup").click(function(){
+        $(this).fadeOut();
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+</script>
+
+</body>
+</html>
